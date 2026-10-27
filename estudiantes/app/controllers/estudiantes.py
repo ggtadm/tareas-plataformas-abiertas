@@ -177,3 +177,4 @@ def delete_estudiante(id):
         "mensaje": "Estudiante eliminado correctamente.",
         "id": id_val
     }), 200
+
