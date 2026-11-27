@@ -106,3 +106,21 @@ El servidor iniciará en `http://127.0.0.1:5000`.
 - **GET** `http://127.0.0.1:5000/estudiantes/api/v1/hola`: devuelve `"hola mundo"`.
 - **GET** `http://127.0.0.1:5000/estudiantes/api/v1/saludo`: con Body JSON `{"nombre": "Leonardo", "apellido": "Da vinci"}`, devuelve `{"saludo": "Hola Leonardo Da vinci"}`.
 - **GET** `http://127.0.0.1:5000/estudiantes/api/v1/saludo`: sin nombre, devuelve `{"saludo": "Debe de ingresar el nombre del estudiante."}`.
+
+---
+
+## Práctica #4 - Consumir la API desde HTML y JavaScript
+
+Página: [`estudiantes/web/listado.html`](estudiantes/web/listado.html)
+
+La página consulta con `fetch()` el endpoint que lista todos los estudiantes y construye la tabla dinámicamente:
+
+* **Endpoint consumido:** `GET http://127.0.0.1:5000/estudiantes/api/v1/estudiantes`
+* **Respuesta de la API:** `{ "mensaje": "...", "estudiantes": ["Ana", "Carlos", "María"] }`
+* **Columnas de la tabla:** `#` (posición) y `Nombre`. El `mensaje` de la API se muestra arriba de la tabla.
+
+### Cómo probarla
+1. Ejecutar la API: `python estudiantes/run.py`
+2. Verificar el endpoint en el navegador o Postman: `http://127.0.0.1:5000/estudiantes/api/v1/estudiantes`
+3. Abrir `estudiantes/web/listado.html` en el navegador (doble clic).
+4. Si ocurre algún error, revisar la consola del navegador (`F12` → `Console`).

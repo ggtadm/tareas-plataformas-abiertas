@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudiantes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+    }
+    #mensaje {
+      text-align: center;
+      color: #333;
+    }
+    #error {
+      text-align: center;
+      color: #b00020;
+      font-weight: bold;
+    }
+    table {
+      width: 90%;
+      margin: 2rem auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.75rem;
+      text-align: left;
+    }
+    th {
+      background-color: #004466;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Listar todos los Estudiantes</h1>
+
+  <!-- Mensaje que devuelve la API -->
+  <p id="mensaje"></p>
+  <!-- Mensaje de error si la petición falla -->
+  <p id="error"></p>
+
+  <table id="tabla-estudiantes">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // URL del endpoint que lista todos los estudiantes (API de la práctica anterior)
+    const url = "http://127.0.0.1:5000/estudiantes/api/v1/estudiantes";
+
+    // 1. Se realiza la petición GET a la API usando fetch()
+    fetch(url)
+      .then(response => {
+        // Si la respuesta no es 2xx se lanza un error
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        // 2. Se convierte la respuesta a JSON
+        return response.json();
+      })
+      .then(data => {
+        // Estructura esperada:
+        // { "mensaje": "...", "estudiantes": ["Ana", "Carlos", "María"] }
+        console.log("Respuesta de la API:", data);
+
+        // Mostrar el mensaje que envía la API
+        document.querySelector("#mensaje").textContent = data.mensaje;
+
+        const tbody = document.querySelector("#tabla-estudiantes tbody");
+        tbody.innerHTML = ""; // limpia la tabla
+
+        // 3. Se recorre el arreglo de estudiantes y se agrega una fila por cada uno
+        data.estudiantes.forEach((nombreEstudiante, indice) => {
+          const tr = document.createElement("tr");
+
+          const tdNumero = document.createElement("td");
+          tdNumero.textContent = indice + 1;
+
+          const tdNombre = document.createElement("td");
+          tdNombre.textContent = nombreEstudiante;
+
+          tr.appendChild(tdNumero);
+          tr.appendChild(tdNombre);
+          tbody.appendChild(tr);
+        });
+      })
+      .catch(err => {
+        // Si la API no está corriendo o hay otro problema, se muestra en pantalla y en consola
+        console.error("Error cargando estudiantes:", err);
+        document.querySelector("#error").textContent =
+          "No se pudieron cargar los estudiantes. Verifique que la API esté en ejecución.";
+      });
+  </script>
+</body>
+</html>
